@@ -1,0 +1,51 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key:  sk-fb06297b508445e089a448fcd54875ca
+      model-name: qwen-plus
+      log-responses: true
+      log-requests: true
+      strict-tools: true
+    streaming-chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: sk-fb06297b508445e089a448fcd54875ca
+      model-name: qwen-plus
+      log-responses: true
+      log-requests: true
+      strict-tools: true
+    embedding-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: sk-fb06297b508445e089a448fcd54875ca
+      model-name: text-embedding-v4
+      log-requests: true
+      log-responses: true
+      max-segments-per-batch: 10
+  web-search-engine:
+    tavily:
+      api-key: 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 # 从环境变量读取API Key
+      max-results: 3              # 最多返回3条搜索结果
+
+  community:
+    redis:
+      host: 120.53.45.251
+      port: 6379
+      password: "e65K4t8w2"  # ✅ 必须加（远程Redis默认有密码）
+      timeout: 5000
+
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:54328/embedding
+    username: root
+    password: e65K4t7z1
+    driver-class-name: org.postgresql.Driver
+
+kui:
+  content:
+    auto-load-on-startup: false
+    base-path: content
+
+logging:
+  level:
+    dev.langchain4j: debug
+    com.example.kui: info
